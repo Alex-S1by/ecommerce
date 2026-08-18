@@ -5,6 +5,7 @@ import useRazorpay from 'react-razorpay';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Alert} from 'react-bootstrap'
+import { API_BASE } from '../../apiConfig';
 
 const RazorayPay = () => {
   const [error, setError] = useState('');
@@ -43,7 +44,7 @@ const RazorayPay = () => {
       };
   
       const { data } = await axios.patch(
-        `http://127.0.0.1:8000/api/users/proceedcartorder/${orderid}/`,
+        `${API_BASE}/api/users/proceedcartorder/${orderid}/`,
         {
           paymentMethod: "RazorPay",
           taxPrice: 0,
@@ -90,7 +91,7 @@ const RazorayPay = () => {
       };
   
       const { data } = await axios.patch(
-        `http://127.0.0.1:8000/api/users/proceedcartorder/${orderid}/`,
+        `${API_BASE}/api/users/proceedcartorder/${orderid}/`,
         {
           paymentMethod: "RazorPay",
           taxPrice: 0,
@@ -130,7 +131,7 @@ const RazorayPay = () => {
         },
       };
       const response = await axios.post(
-        'http://127.0.0.1:8000/api/users/rzporder/complete/',
+        `${API_BASE}/api/users/rzporder/complete/`,
         {
                 "payment_id": razorpay_payment_id,
                 "order_id": razorpay_order_id,
@@ -153,7 +154,7 @@ const RazorayPay = () => {
       };
     
       const response = await axios.post(
-        'http://127.0.0.1:8000/api/users/rzporder/create/',
+        `${API_BASE}/api/users/rzporder/create/`,
         {
           amount: totalCartPrice*100,
           currency: 'INR',

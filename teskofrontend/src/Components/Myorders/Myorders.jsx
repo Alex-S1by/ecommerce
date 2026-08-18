@@ -5,6 +5,8 @@ import axios from 'axios';
 import Loader from '../../Components/Loader/Loader'
 import Message from '../Alert/Alert';
 import { Link } from 'react-router-dom';
+import { API_BASE } from '../../apiConfig';
+
 const Myorders = () => {
   const userLogin = useSelector((state) => state.userLogin);
   const { userInfo } = userLogin;
@@ -16,7 +18,7 @@ const Myorders = () => {
     if (!user || !user.id) return;
     try {
       setLoading(true);
-      const { data } = await axios.get(`http://127.0.0.1:8000/api/users/allorders/${user.id}/`);
+      const { data } = await axios.get(`${API_BASE}/api/users/allorders/${user.id}/`);
       setMyOrderInfo(Array.isArray(data) ? data : []);
     } catch (error) {
       console.log(error);
@@ -148,7 +150,7 @@ const Myorders = () => {
                   {safeParse(item.cartItems).map((dataitem, pidx) => (
                     <div className="productdetail1" key={dataitem._id || pidx}>
                       <div className="productimage1">
-                        <img src={`http://127.0.0.1:8000/${dataitem.image}`} alt="" />
+                        <img src={`${API_BASE}/${dataitem.image}`} alt="" />
                       </div>
                       <div className="productdata">
                         <ul>

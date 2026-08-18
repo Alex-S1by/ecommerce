@@ -1,5 +1,7 @@
 # Python
 venv/
+myenv/
+staticfiles/
 *.pyc
 __pycache__/
 *.pyo

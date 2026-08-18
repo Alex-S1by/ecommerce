@@ -10,6 +10,7 @@ import Loader from '../../Components/Loader/Loader'
 import Message from '../../Components/Alert/Alert'
 import { useNavigate} from 'react-router-dom'
 import { listProducts } from '../../actions/productAction'
+import { API_BASE } from '../../apiConfig'
 
 const Displayproduct = () => {
   const navigate = useNavigate();
@@ -60,7 +61,7 @@ const Displayproduct = () => {
             <div className="imgg">
               <img
                 width="100%"
-                src={`http://127.0.0.1:8000/${product.image}`}
+                src={`${API_BASE}/${product.image}`}
                 id="Mainimg"
                 alt={product.name || ""}
               />
@@ -71,7 +72,7 @@ const Displayproduct = () => {
                   <img
                     className="small-img"
                     width="100%"
-                    src={`http://127.0.0.1:8000/${item.image}`}
+                    src={`${API_BASE}/${item.image}`}
                     alt={item.name || ""}
                     onClick={() => {
                       navigate(`/displayproduct/${item._id}`);

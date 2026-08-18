@@ -2,6 +2,8 @@ import React from "react";
 import "./Card.css";
 import { Link } from "react-router-dom";
 import Rating from "../Rating/Rating";
+import { API_BASE } from "../../apiConfig";
+
 const Card = ({ prods }) => {
   return (
     <>
@@ -9,7 +11,7 @@ const Card = ({ prods }) => {
         <Link to={`/displayproduct/${prods._id}`}>
           <img
             onClick={() => window.scrollTo(0, 0)}
-            src={`http://127.0.0.1:8000/${prods.image}`}
+            src={`${API_BASE}/${prods.image}`}
             alt={prods.name || ""}
           />
         </Link>

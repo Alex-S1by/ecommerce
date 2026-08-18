@@ -5,6 +5,7 @@ import Loader from '../Loader/Loader'
 import Alert from 'react-bootstrap/Alert';
 import { Link, useLocation,useNavigate } from 'react-router-dom'
 import axios from 'axios';
+import { API_BASE } from '../../apiConfig';
 
 const PasswordReset = () => {
   const navigate=useNavigate()
@@ -45,7 +46,7 @@ const submitHandler= async (e)=>{
                 'Content-type': 'application/json'
             }
         }
-        const { data } = await axios.post(`http://127.0.0.1:8000/api/users/set-new-password/${uidb64}/${token}/`,
+        const { data } = await axios.post(`${API_BASE}/api/users/set-new-password/${uidb64}/${token}/`,
         {
             uidb64:uidb64,
             token:token,

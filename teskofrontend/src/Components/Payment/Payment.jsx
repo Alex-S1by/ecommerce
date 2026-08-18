@@ -4,10 +4,7 @@ import { useSelector } from "react-redux";
 import "./Payment.css";
 import RazorayPay from "../../Components/RazorayPay/RazorayPay"
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
-
-
-
-
+import { API_BASE } from "../../apiConfig";
 
 const Payment = () => {
 
@@ -47,7 +44,7 @@ const Payment = () => {
               <tr key={item._id}>
                 <td>{item.order}</td>
                 <td>
-                  <img src={`http://127.0.0.1:8000/${item.image}`} alt={item.name || ""} />
+                  <img src={`${API_BASE}/${item.image}`} alt={item.name || ""} />
                 </td>
                 <td>{item.name}</td>
                 <td>₹ {item.price}</td>

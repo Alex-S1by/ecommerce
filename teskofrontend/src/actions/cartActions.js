@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE } from "../apiConfig";
 import { CART_ADD_ITEM,CART_ADD_FAIL,CART_ADD_REQUEST, 
     CART_REMOVE_ITEM,CART_REMOVE_FAIL,CART_REMOVE_REQUEST,
     ORDER_ADD_REQUEST,ORDER_ADD_ITEM,ORDER_ADD_FAIL,
@@ -10,14 +11,14 @@ export const addToCart = (id, productId, qty, size) => async (dispatch, getState
 
     try {
         dispatch({ type: CART_ADD_REQUEST })
-        const { data: singledata } = await axios.get(`http://127.0.0.1:8000/api/products/${productId}`)
+        const { data: singledata } = await axios.get(`${API_BASE}/api/products/${productId}`)
 
         const config = {
             headers: {
                 'Content-type': 'application/json'
             }
         }
-        const { data } = await axios.post("http://127.0.0.1:8000/api/users/addcartdata/",
+        const { data } = await axios.post(`${API_BASE}/api/users/addcartdata/`,
             {
                 userid: id,
                 id: productId,
@@ -51,7 +52,7 @@ export const addToCart = (id, productId, qty, size) => async (dispatch, getState
 export const getDataCart = (userid) => async (dispatch, getState) => {
     try {
         dispatch({ type:CART_ADD_REQUEST })
-        const { data } = await axios.get(`http://127.0.0.1:8000/api/users/addcartdata/${userid}`)
+        const { data } = await axios.get(`${API_BASE}/api/users/addcartdata/${userid}`)
 
         dispatch({
             type: CART_ADD_ITEM,
@@ -75,7 +76,7 @@ export const removeFromCart = (productId, userid) => async (dispatch, getState) 
 
     try {
         dispatch({ type:CART_REMOVE_REQUEST })
-        const response = await axios.delete(`http://127.0.0.1:8000/api/users/addcartdata/${userid}/${productId}`);
+        const response = await axios.delete(`${API_BASE}/api/users/addcartdata/${userid}/${productId}`);
         if (response.status === 204) {
          
         }
@@ -104,7 +105,7 @@ export const proceedCartOrder = (userid, total_items, cartItems, mobile, address
                 'Content-type': 'application/json'
             }
         }
-        const { data } = await axios.post("http://127.0.0.1:8000/api/users/proceedcartorder/",
+        const { data } = await axios.post(`${API_BASE}/api/users/proceedcartorder/`,
             {
                 user: userid,
                 totalPrice: total_items,
@@ -129,7 +130,7 @@ export const proceedCartOrder = (userid, total_items, cartItems, mobile, address
    
         dispatch({ type:SHIPPINGORDER_ADD_REQUEST })
     
-        const Shippingdata = await axios.post("http://127.0.0.1:8000/api/users/shippingcartdata/",
+        const Shippingdata = await axios.post(`${API_BASE}/api/users/shippingcartdata/`,
             {
                 orderid: data[0]['_id'],
                 mobile: mobile,
@@ -154,7 +155,7 @@ export const proceedCartOrder = (userid, total_items, cartItems, mobile, address
         // products adiing in models
         dispatch({ type:ORDERITEM_ADD_REQUEST })
 
-        const Productdata = await axios.post("http://127.0.0.1:8000/api/users/OrderProductdata/",
+        const Productdata = await axios.post(`${API_BASE}/api/users/OrderProductdata/`,
             {
                 product: cartItems,
                 user: userid,

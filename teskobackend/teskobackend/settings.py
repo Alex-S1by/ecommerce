@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-$(awp+ob2#ba_1@=2lyj15aoi5zkj(-qcvxw=(s6-bcxia!05z
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -103,8 +103,8 @@ SIMPLE_JWT = {
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -187,23 +187,21 @@ USE_TZ = True
 
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
+REACT_BUILD_DIR = os.path.join(BASE_DIR, '../teskofrontend/build')
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATIC_URL = '/static/'
 
-# STATICFILES_DIRS=[
-#     BASE_DIR/'static'
-# ]
-
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),  # global static folder
 ]
+if os.path.exists(os.path.join(REACT_BUILD_DIR, 'static')):
+    STATICFILES_DIRS.append(os.path.join(REACT_BUILD_DIR, 'static'))
 
 
-MEDIA_ROOT='static/images'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
+MEDIA_URL = '/images/'
 
 #Razorpay
 ROZORPAY_KEY_ID = os.environ.get('KEY')

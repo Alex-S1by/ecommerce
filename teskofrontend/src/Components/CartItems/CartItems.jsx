@@ -8,6 +8,7 @@ import { removeFromCart } from "../../actions/cartActions";
 import { getDataCart } from "../../actions/cartActions";
 import { proceedCartOrder } from "../../actions/cartActions";
 import Message from "../Alert/Alert";
+import { API_BASE } from "../../apiConfig";
 
 const CardItems = () => {
   const [mobile, setMobile] = useState("");
@@ -110,7 +111,7 @@ const CardItems = () => {
                   <div>
                     <div className="cartitems-format cartitems-format-main">
                       <img
-                        src={`http://127.0.0.1:8000/${item.image}`}
+                        src={`${API_BASE}/${item.image}`}
                         alt=""
                         className="cartitems-produdct-icon"
                       />
