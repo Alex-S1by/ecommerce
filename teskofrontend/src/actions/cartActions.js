@@ -75,7 +75,7 @@ export const removeFromCart = (productId, userid) => async (dispatch, getState) 
 
     try {
         dispatch({ type:CART_REMOVE_REQUEST })
-        const response = await axios.delete(`http://localhost:8000/api/users/addcartdata/${userid}/${productId}`);
+        const response = await axios.delete(`http://127.0.0.1:8000/api/users/addcartdata/${userid}/${productId}`);
         if (response.status === 204) {
          
         }
@@ -173,7 +173,7 @@ export const proceedCartOrder = (userid, total_items, cartItems, mobile, address
 
     } catch (error) {
         dispatch({
-            type:[ORDER_ADD_FAIL],
+            type: ORDER_ADD_FAIL,
             payload: error.response && error.response.data.detail
                 ? error.response.data.detail
                 : error.message,

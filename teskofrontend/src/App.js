@@ -17,33 +17,34 @@ import PasswordReset from './Components/PasswordReset/PasswordReset';
 function App() {
 
   return (
-    <>
-   
-      <BrowserRouter>
-        <Navbar />
-        <br />
-        <br />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/myorders" element={<MyOrder />} />
-          <Route path="/cart/:id?" element={<Cart/>} />
-          <Route path="/products/:data" element={<Products />} />
-          <Route path="/displayproduct/:id" element={<Displayproduct />} />
-          <Route path="/login" element={<Login/>} />
-          <Route path="/signup" element={<Signup/>} />
-          <Route path="/Payment" element={<Payment/>} />
-          <Route path="/paypal-success" element={<Home />} />
-          <Route path="/paypal-cancel" element={<Home />} />
-          <Route path="/Contact" element={<Contactdata />} />
-          <Route path="/reset" element={<Reset/>} />
-          <Route path="/api/users/set-new-password/:uidb64/:token" element={<PasswordReset/>} />
-        </Routes>
-      </BrowserRouter>
-
+    <BrowserRouter>
+      <Navbar />
+      <br />
+      <br />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/myorders" element={<MyOrder />} />
+        <Route path="/cart/:id?" element={<Cart />} />
+        <Route path="/Cart/:id?" element={<Cart />} />
+        <Route path="/mycart" element={<Cart />} />
+        <Route path="/products/:data" element={<Products />} />
+        <Route path="/displayproduct/:id" element={<Displayproduct />} />
+        <Route path="/displayproducts/:id" element={<Displayproduct />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/payment" element={<Payment />} />
+        <Route path="/Payment" element={<Payment />} />
+        <Route path="/paypal-success" element={<Home />} />
+        <Route path="/paypal-cancel" element={<Home />} />
+        <Route path="/contact" element={<Contactdata />} />
+        <Route path="/Contact" element={<Contactdata />} />
+        <Route path="/reset" element={<Reset />} />
+        <Route path="/api/users/set-new-password/:uidb64/:token" element={<PasswordReset />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
       <Footer />
-    </>
-   
+    </BrowserRouter>
   );
 }
 

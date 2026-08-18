@@ -3,9 +3,9 @@ import "./Features.css"
 const Features = () => {
   return (
     <>
-`  <section id="product1" className="section-p1">
-    <h2>New Features</h2>
-    </section>
+      <section id="product1" className="section-p1">
+        <h2>New Features</h2>
+      </section>
         <section id="feature" className="section-p1">
     <div className="fe-box">
         <img src="https://i.imgur.com/DOOfqoB.png" alt=""/>

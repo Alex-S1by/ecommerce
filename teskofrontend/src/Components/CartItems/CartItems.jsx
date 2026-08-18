@@ -8,7 +8,6 @@ import { removeFromCart } from "../../actions/cartActions";
 import { getDataCart } from "../../actions/cartActions";
 import { proceedCartOrder } from "../../actions/cartActions";
 import Message from "../Alert/Alert";
-import Loader from "../Loader/Loader";
 
 const CardItems = () => {
   const [mobile, setMobile] = useState("");
@@ -25,37 +24,45 @@ const CardItems = () => {
   const productId = productobj.id;
 
   const qty = window.location.search
-    ? Number(window.location.search.split("=")[1])
+    ? Number(window.location.search.split("=")[1]) || 1
     : 1;
   const size = window.location.search
-    ? window.location.search.split("=")[3]
-    : "s";
+    ? window.location.search.split("=")[3] || "S"
+    : "S";
 
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart);
 
-  const { cartItems } = cart;
-  const total_items = cartItems
-    .reduce((acc, item) => acc + item.qty * item.price, 0)
+  const { cartItems = [] } = cart || {};
+  const total_items = (Array.isArray(cartItems) ? cartItems : [])
+    .reduce((acc, item) => acc + (item.qty || 0) * (parseFloat(item.price) || 0), 0)
     .toFixed(2);
 
   useEffect(() => {
-    dispatch(getDataCart(userInfo.id));
-  }, [dispatch,userInfo.id]);
+    if (userInfo && userInfo.id) {
+      dispatch(getDataCart(userInfo.id));
+    }
+  }, [dispatch, userInfo]);
 
   useEffect(() => {
     if (productId && userInfo && userInfo.id) {
       dispatch(addToCart(userInfo.id, productId, qty, size));
-      navigate("/Cart");
+      navigate("/cart");
     }
-  }, [dispatch, productId, userInfo, qty, size,navigate]);
+  }, [dispatch, productId, userInfo, qty, size, navigate]);
 
   const removeFromCartHandler = (id, userid) => {
-    dispatch(removeFromCart(id, userid));
-    dispatch(getDataCart(userInfo.id));
+    if (userid) {
+      dispatch(removeFromCart(id, userid));
+      dispatch(getDataCart(userid));
+    }
   };
 
   const checkoutHandler = () => {
+    if (!userInfo) {
+      navigate("/login");
+      return;
+    }
     dispatch(
       proceedCartOrder(
         userInfo.id,
@@ -74,15 +81,14 @@ const CardItems = () => {
 
   return (
     <>
-      {cartItems.length === 0 ? (
+      {!cartItems || cartItems.length === 0 ? (
         <>
           <div style={{ marginTop: "20px" }}></div>
           <Message variant="info">
             Your cart is empty <Link to="/">Go Back...</Link>
           </Message>
           <h2>cart Items</h2>
-          <Loader />
-          <div style={{ height: "80vh" }}></div>
+          <div style={{ height: "40vh" }}></div>
         </>
       ) : (
         <div className="cartitems">

@@ -14,23 +14,24 @@ const Payment = () => {
   const [colldata, setColldata] = useState(true);
 
   const shippingdata = useSelector((state) => state.shippingdata);
-  const { Shippingdata } = shippingdata;
+  const { Shippingdata = [] } = shippingdata || {};
 
   const orderitemdata = useSelector((state) => state.orderitemdata);
-  const { OrderItemdata} = orderitemdata;
+  const { OrderItemdata = [] } = orderitemdata || {};
 
-  const totalCartPrice = OrderItemdata.reduce((acc, item) => acc + item.qty * parseFloat(item.price), 0).toFixed(2);
-  
+  const safeOrderItems = Array.isArray(OrderItemdata) ? OrderItemdata : [];
+  const safeShipping = Array.isArray(Shippingdata) ? Shippingdata : [];
+
+  const totalCartPrice = safeOrderItems
+    .reduce((acc, item) => acc + (item.qty || 0) * (parseFloat(item.price) || 0), 0)
+    .toFixed(2);
   
   return (
     <>
       <section id="cart" className="section-p1">
-        <h3>₹-Conform Payment & Place Order </h3>
+        <h3>₹-Confirm Payment & Place Order</h3>
         <table style={{ width: "100%" }}>
-        
-
           <thead>
-        
             <tr>
               <td>ORDER ID</td>
               <td>IMAGES</td>
@@ -42,17 +43,17 @@ const Payment = () => {
             </tr>
           </thead>
           <tbody>
-            {OrderItemdata.map((item) => (
+            {safeOrderItems.map((item) => (
               <tr key={item._id}>
                 <td>{item.order}</td>
                 <td>
-                  <img src={`http://127.0.0.1:8000/${item.image}`} alt="" />
+                  <img src={`http://127.0.0.1:8000/${item.image}`} alt={item.name || ""} />
                 </td>
                 <td>{item.name}</td>
-                <td>{item.price}</td>
+                <td>₹ {item.price}</td>
                 <td>{item.qty}</td>
                 <td>{item.size}</td>
-                <td><b>₹ </b>{(parseFloat(item.price) * item.qty).toFixed(2)}</td>
+                <td><b>₹ </b>{((parseFloat(item.price) || 0) * (item.qty || 0)).toFixed(2)}</td>
               </tr>
             ))}
           </tbody>
@@ -62,28 +63,28 @@ const Payment = () => {
       <section id="cart-add" className="section-p1">
         <div id="subtotal">
           <h3>Shipping Address</h3>
-          {Shippingdata &&Shippingdata.length > 0 ? (
+          {safeShipping.length > 0 ? (
             <table>
               <tbody>
                 <tr>
                   <td>Mobile Number</td>
-                  <td>+91-{Shippingdata[0].mobile}</td>
+                  <td>+91-{safeShipping[0].mobile}</td>
                 </tr>
                 <tr>
                   <td>Address</td>
-                  <td>{Shippingdata[0].address}</td>
+                  <td>{safeShipping[0].address}</td>
                 </tr>
                 <tr>
                   <td>City</td>
-                  <td>{Shippingdata[0].city}</td>
+                  <td>{safeShipping[0].city}</td>
                 </tr>
                 <tr>
                   <td>Postal Pincode</td>
-                  <td>{Shippingdata[0].postalCode}</td>
+                  <td>{safeShipping[0].postalCode}</td>
                 </tr>
                 <tr>
                   <td>Country</td>
-                  <td>{Shippingdata[0].country}</td>
+                  <td>{safeShipping[0].country}</td>
                 </tr>
               </tbody>
             </table>

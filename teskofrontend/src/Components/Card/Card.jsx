@@ -8,14 +8,15 @@ const Card = ({ prods }) => {
       <div className="pro">
         <Link to={`/displayproduct/${prods._id}`}>
           <img
-            onClick={window.scrollTo(0, 0)}
+            onClick={() => window.scrollTo(0, 0)}
             src={`http://127.0.0.1:8000/${prods.image}`}
-            alt=""
+            alt={prods.name || ""}
           />
         </Link>
         <Link
           style={{ textDecoration: "none" }}
-          to={`/displayproducts/${prods._id}`}
+          to={`/displayproduct/${prods._id}`}
+          onClick={() => window.scrollTo(0, 0)}
         >
           <div className="dis">
             <h5>{prods.name}</h5>
@@ -33,9 +34,7 @@ const Card = ({ prods }) => {
                   </span>
                 </h4>
               </div>
-              <a href="/">
-                <i className="fa-solid fa-cart-shopping"></i>
-              </a>
+              <i className="fa-solid fa-cart-shopping"></i>
             </div>
           </div>
         </Link>

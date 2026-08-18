@@ -213,14 +213,14 @@ def SetNewpasswordView(request,uidb64,token):
 
         try:
 
-            user_id =force_str(urlsafe_base64_decode(uidb64))
-            user=User.objects.get(pk=user_id)
+            user_id = force_str(urlsafe_base64_decode(uidb64))
+            user = User.objects.get(pk=user_id)
             user.set_password(password)
             user.save()
-            return Response("Password Rest Successful")
+            return Response("Password Reset Successful")
 
-        except DjangoUnicodeDecodeError  as identifier:
-            return Response( messages.error(request,"something went wrong"))
+        except (DjangoUnicodeDecodeError, User.DoesNotExist, Exception) as identifier:
+            return Response({"error": "Something went wrong. Invalid link."}, status=status.HTTP_400_BAD_REQUEST)
 
 # Activate Account
 class ActivateAccountView(View):
